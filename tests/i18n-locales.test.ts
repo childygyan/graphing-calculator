@@ -404,8 +404,8 @@ describe('i18n locale QA', () => {
     for (const locale of NON_EN) {
       it(`${locale}: every expected route exists as a built HTML page`, () => {
         const routes = expectedRoutes(locale);
-        // 18 static templates + 10 function + 6 learn + 6 example pages.
-        expect(routes).toHaveLength(40);
+        // 18 static templates + 10 function + 36 learn + 6 example pages.
+        expect(routes).toHaveLength(70);
         const missing = routes.filter(
           (route) => !existsSync(join(requireDist(), route.slice(1), 'index.html'))
         );
@@ -416,10 +416,10 @@ describe('i18n locale QA', () => {
 
   describe('built locale HTML head (lang, canonical, hreflang, OG)', () => {
     for (const locale of NON_EN) {
-      it(`${locale}: all 40 pages carry correct head metadata`, () => {
+      it(`${locale}: all 70 pages carry correct head metadata`, () => {
         const base = siteConfig.siteUrl.replace(/\/+$/, '');
         const pages = localePages(locale as Locale);
-        expect(pages).toHaveLength(40);
+        expect(pages).toHaveLength(70);
         const failures: string[] = [];
         for (const page of pages) {
           const html = readFileSync(join(requireDist(), page.slice(1), 'index.html'), 'utf8');
@@ -515,7 +515,7 @@ describe('i18n locale QA', () => {
 
   describe('SEO description lengths (120–155 chars)', () => {
     for (const locale of NON_EN) {
-      it(`${locale}: all 22 data-driven descriptions are within 120–155 chars`, () => {
+      it(`${locale}: all 52 data-driven descriptions are within 120–155 chars`, () => {
         const { functions, learn, examples } = LOCALE_DATA[locale];
         const checked: { slug: string; len: number }[] = [
           ...functions.map((p) => ({
@@ -525,7 +525,7 @@ describe('i18n locale QA', () => {
           ...learn.map((p) => ({ slug: `learn/${p.slug}`, len: p.description.length })),
           ...examples.map((p) => ({ slug: `examples/${p.slug}`, len: p.description.length })),
         ];
-        expect(checked).toHaveLength(22);
+        expect(checked).toHaveLength(52);
         const outOfRange = checked.filter((c) => c.len < 120 || c.len > 155);
         expect(outOfRange).toEqual([]);
       });

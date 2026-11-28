@@ -10,7 +10,7 @@ import type { LearnArticle } from './types.js';
 export const LEARN_ARTICLES: LearnArticle[] = [
   {
     slug: 'what-is-a-function',
-    reviewedOn: '2026-09-29',
+    reviewedOn: '2026-11-28',
     title: 'What Is a Function? Domain, Range, and Notation',
     description:
       'Learn what a function really is: inputs, outputs, domain, range, and f(x) notation — with concrete examples you can graph yourself.',
@@ -50,6 +50,14 @@ export const LEARN_ARTICLES: LearnArticle[] = [
           'There is a quick test, too: the vertical line test. If every vertical line you draw crosses the curve at most once, the curve represents a function — because each x has at most one y. A circle fails this test (a vertical line through its center meets it twice), which is why a full circle is not the graph of a single function. Try entering the expressions below in the graphing calculator, adjust the viewport, and read off each domain and range for yourself.',
         ],
       },
+      {
+        heading: 'Worked example: domain and range of f(x) = sqrt(x − 2)',
+        body: [
+          'Take f(x) = sqrt(x − 2) and type sqrt(x - 2) into the calculator. The square root refuses negative inputs, so the expression inside must satisfy x − 2 ≥ 0, which means x ≥ 2. The domain is [2, ∞) — and the graph confirms it: the curve starts at x = 2 and runs right, with nothing drawn to the left.',
+          'Now read the range from values. f(2) = sqrt(0) = 0, f(3) = sqrt(1) = 1, f(6) = sqrt(4) = 2, f(11) = sqrt(9) = 3. The outputs start at 0 and climb without end, so the range is y ≥ 0. Check this on the graph: the curve starts at the point (2, 0) and rises forever, never dipping below the x-axis.',
+          'Try it yourself: change the 2 to a 5 by typing sqrt(x - 5). The whole curve slides 3 units right, the domain becomes x ≥ 5, and the starting point moves to (5, 0) — while the range stays y ≥ 0. One number changed, and the domain followed it exactly.',
+        ],
+      },
     ],
     tryExpressions: ['x^2', 'sqrt(x)', '1/x', 'sin(x)'],
     keyTakeaways: [
@@ -72,6 +80,14 @@ export const LEARN_ARTICLES: LearnArticle[] = [
         q: 'Can two different inputs give the same output?',
         a: 'Yes. A function must give each input exactly one output, but different inputs may share an output — for example, f(x) = x^2 gives f(3) = f(−3) = 9.',
       },
+      {
+        q: 'What is the domain of f(x) = sqrt(x − 2)?',
+        a: 'x ≥ 2. The square root needs a non-negative input, so x − 2 must be at least 0. On the graph the curve starts at (2, 0) and runs right, with nothing to the left of x = 2.',
+      },
+      {
+        q: 'How do I read the range from a graph?',
+        a: 'Look at the vertical extent of the curve — its shadow on the y-axis. For f(x) = sqrt(x − 2) the curve starts at y = 0 and climbs forever, so the range is y ≥ 0.',
+      },
     ],
     related: [
       '/learn/understanding-derivatives/',
@@ -85,7 +101,7 @@ export const LEARN_ARTICLES: LearnArticle[] = [
   },
   {
     slug: 'understanding-derivatives',
-    reviewedOn: '2026-09-29',
+    reviewedOn: '2026-11-28',
     title: 'Derivatives: Understanding Rate of Change and Slope',
     description:
       'What a derivative measures, how it gives the slope of a curve, and how to read increasing, decreasing, and extreme points from it.',
@@ -125,6 +141,14 @@ export const LEARN_ARTICLES: LearnArticle[] = [
           "For f(x) = x^3, the second derivative is f′′(x) = 6*x: negative left of the origin, positive right of it. The cubic bends downward on the left, upward on the right, and switches concavity at x = 0 — that switch is an inflection point. Concavity completes the picture of a curve's shape once the first derivative has told you where it rises and falls.",
         ],
       },
+      {
+        heading: 'Worked example: the derivative of f(x) = x² at x = 3',
+        body: [
+          'Type x^2 into the calculator and open the analysis panel\'s tangent line tool. Drag the tangent point to x = 3 and read the slope: it is 6. That number is the derivative f′(3) — the instantaneous rate of change of x² at x = 3.',
+          'Check it by hand with the power rule: the derivative of x² is 2x, and 2 × 3 = 6, exactly what the tool reports. Try x = 1 next: the tool should read 2, and 2 × 1 = 2. At x = 0 the tangent lies flat with slope 0 — the bottom of the parabola, where the function stops falling and starts rising.',
+          'Now try a curve with two turning points: type x^3 - 3*x and drag the tangent along it. The slope reads 0 at x = −1 and x = 1 — the peak and the valley — and it is negative between them, where the curve falls. Those two zero-slope points are exactly where the function changes direction.',
+        ],
+      },
     ],
     tryExpressions: ['x^3 - 3*x', 'sin(x)', 'exp(x)', 'x^2 * sin(x)'],
     keyTakeaways: [
@@ -147,6 +171,14 @@ export const LEARN_ARTICLES: LearnArticle[] = [
         q: 'What does the second derivative tell you?',
         a: 'It describes concavity: where f′′(x) > 0 the curve bends upward (concave up), and where f′′(x) < 0 it bends downward (concave down). Points where concavity switches are inflection points.',
       },
+      {
+        q: 'What is the derivative of x² at x = 3?',
+        a: '6. The derivative of x² is 2x, and 2 × 3 = 6. The calculator\'s tangent tool at x = 3 reports the same slope.',
+      },
+      {
+        q: 'How do I find where a function is increasing?',
+        a: 'Look for where the derivative is positive. On the graph, that is where the curve climbs left to right; with the tangent tool, it is where the reported slope is greater than zero.',
+      },
     ],
     related: [
       '/learn/what-is-a-function/',
@@ -160,7 +192,7 @@ export const LEARN_ARTICLES: LearnArticle[] = [
   },
   {
     slug: 'understanding-integrals',
-    reviewedOn: '2026-09-29',
+    reviewedOn: '2026-11-28',
     title: 'Integrals and the Area Under a Curve',
     description:
       'Learn what definite integrals mean as signed area under a curve, how the Fundamental Theorem links integrals to derivatives, and when to use them.',
@@ -200,6 +232,14 @@ export const LEARN_ARTICLES: LearnArticle[] = [
           'Then try the antiderivative relationship: plot f(x) and its integral-derived accumulation together. Where f is positive, the accumulated curve rises; where f is negative, it falls; where f is zero, it levels off. That connection — the derivative of the accumulation is the original function — is the Fundamental Theorem in visible form.',
         ],
       },
+      {
+        heading: 'Worked example: the area under y = x² from 0 to 2',
+        body: [
+          'Type x^2 into the calculator and shade the area under the curve between x = 0 and x = 2. The shaded region is the definite integral ∫₀² x² dx — and you can compute it by hand with the Fundamental Theorem: an antiderivative of x² is x³/3, so the integral is 2³/3 − 0³/3 = 8/3, about 2.667.',
+          'Check the picture against the number. The region is a curved triangle under a parabola that rises from 0 to 4 over the interval, so an area a little under 3 is plausible — and 8/3 ≈ 2.667 fits. If the tool reported 20, you would know something was wrong before doing any algebra.',
+          'Try the same integral on x^3 - 3*x from 0 to 1: its antiderivative is x⁴/4 − (3/2)x², so the integral is 1/4 − 3/2 = −5/4. The negative sign is correct — the curve dips below the x-axis on that interval, so the signed area is negative. Shade it and watch the region sit below the axis.',
+        ],
+      },
     ],
     tryExpressions: ['sin(x)', 'x^2', 'abs(x - 2)', 'exp(-x^2)'],
     keyTakeaways: [
@@ -222,6 +262,14 @@ export const LEARN_ARTICLES: LearnArticle[] = [
         q: 'How do I find the area between two curves?',
         a: 'Integrate the difference upper − lower over the interval: ∫ₐᵇ (h(x) − g(x)) dx where h is the upper curve. If the curves cross inside [a, b], split the integral at each crossing so nothing cancels incorrectly.',
       },
+      {
+        q: 'What is the integral of x² from 0 to 2?',
+        a: '8/3, about 2.667. An antiderivative of x² is x³/3, so by the Fundamental Theorem the integral is 2³/3 − 0 = 8/3.',
+      },
+      {
+        q: 'What is the difference between a definite and an indefinite integral?',
+        a: 'A definite integral ∫ₐᵇ f(x) dx is a number — the signed area between a and b. An indefinite integral is a family of functions, F(x) + C, all of whose derivatives are f(x).',
+      },
     ],
     related: [
       '/learn/understanding-derivatives/',
@@ -235,7 +283,7 @@ export const LEARN_ARTICLES: LearnArticle[] = [
   },
   {
     slug: 'asymptotes-explained',
-    reviewedOn: '2026-09-29',
+    reviewedOn: '2026-11-28',
     title: 'Asymptotes: Vertical, Horizontal, and Oblique',
     description:
       'Understand asymptotes — lines a graph approaches but never touches. Covers vertical, horizontal, and oblique asymptotes with clear examples.',
@@ -275,6 +323,14 @@ export const LEARN_ARTICLES: LearnArticle[] = [
           'They also warn you about domain restrictions (vertical asymptotes mark excluded inputs) and about misleading renderings. A naive plotter can draw a near-vertical line across a vertical asymptote, connecting the two branches as if the function passed through the gap. Enter 1/x in the calculator, zoom in on x = 0, and confirm you see two separate branches with a genuine gap — that gap is the asymptote made visible.',
         ],
       },
+      {
+        heading: 'Worked example: the asymptotes of f(x) = (2x² + 3)/(x² − 1)',
+        body: [
+          'Type (2*x^2 + 3)/(x^2 - 1) into the calculator. Start with the vertical asymptotes: the denominator is zero when x² = 1, so x = 1 and x = −1. Neither factor cancels with the numerator, so both are genuine vertical asymptotes — the graph shoots off toward infinity near each one.',
+          'Test the blow-up numerically. At x = 1.01 the value is about 250.7; at x = 0.99 it is about −249.2. The sign flips because the denominator changes sign across x = 1 while the numerator stays positive. Zoom in on x = 1 and watch the two branches fly apart in opposite directions.',
+          'Now the horizontal asymptote: the numerator and denominator have the same degree, so the asymptote is y = (leading coefficient of the numerator)/(leading coefficient of the denominator) = 2/1 = 2. Check it far out: at x = 10 the value is 203/99 ≈ 2.05, already close to 2, and it keeps closing in as x grows.',
+        ],
+      },
     ],
     tryExpressions: ['1/x', '(x^2 + 1)/x', '(2*x^2 + 3)/(x^2 - 1)', 'tan(x)'],
     keyTakeaways: [
@@ -297,6 +353,14 @@ export const LEARN_ARTICLES: LearnArticle[] = [
         q: 'How do I find the horizontal asymptote of a rational function?',
         a: "Compare degrees: if the denominator's degree is larger, the asymptote is y = 0; if degrees are equal, it is y = (leading coefficient of numerator)/(leading coefficient of denominator); if the numerator's degree is exactly one larger, there is an oblique asymptote instead (found by polynomial division).",
       },
+      {
+        q: 'What are the asymptotes of (2x² + 3)/(x² − 1)?',
+        a: 'Vertical asymptotes at x = 1 and x = −1, where the denominator is zero, and a horizontal asymptote at y = 2, the ratio of the leading coefficients (both degrees are equal).',
+      },
+      {
+        q: 'How do I tell a vertical asymptote from a hole?',
+        a: 'Factor the rational function. A denominator factor that cancels with the numerator leaves a hole at that x-value; a factor that does not cancel leaves a vertical asymptote there. The table of values confirms it: finite neighbors mean a hole, exploding neighbors mean an asymptote.',
+      },
     ],
     related: [
       '/learn/what-is-a-function/',
@@ -309,7 +373,7 @@ export const LEARN_ARTICLES: LearnArticle[] = [
   },
   {
     slug: 'graphing-inequalities',
-    reviewedOn: '2026-09-29',
+    reviewedOn: '2026-11-28',
     title: 'Graphing Inequalities in Two Variables',
     description:
       'How to graph inequalities like y > x^2: boundary curves, dashed vs. solid lines, shading, and testing points — explained step by step.',
@@ -349,6 +413,14 @@ export const LEARN_ARTICLES: LearnArticle[] = [
           'Common misreads: forgetting that the unshaded side is excluded (not "unknown"), mistaking a dashed boundary for an included one, and for systems, shading each inequality but never taking the intersection. Enter the expressions below, toggle strict vs. non-strict forms, and watch how the shading and boundary style change while the region\'s meaning shifts by exactly the boundary curve.',
         ],
       },
+      {
+        heading: 'Worked example: graph y > 2x − 1',
+        body: [
+          'Type the inequality y > 2*x - 1 (or enter 2*x - 1 as the boundary expression and shade above it). The boundary is the line y = 2x − 1, drawn dashed because the inequality is strict — points on the line itself do not satisfy y > 2x − 1.',
+          'Pick a test point off the line: the origin (0, 0) is the easiest. Substituting gives 0 > −1, which is true, so shade the side containing the origin — everything above the line. Confirm with a second point: (0, −2) gives −2 > −1, false, so the region below the line stays unshaded.',
+          'Now flip the sign and type y ≤ 2*x - 1. Two things change: the boundary becomes solid, because points on the line now satisfy the inequality, and the shading flips to the region below the line. The only difference between the two graphs is the boundary itself — one line of points, included or not.',
+        ],
+      },
     ],
     tryExpressions: ['x^2', '2 - x', 'abs(x)', 'sin(x)'],
     keyTakeaways: [
@@ -371,6 +443,14 @@ export const LEARN_ARTICLES: LearnArticle[] = [
         q: 'What is the feasible region in a system of inequalities?',
         a: 'It is the intersection of all the individual solution regions: the set of points satisfying every inequality at once. In linear programming, the optimum of a linear objective over a polygonal feasible region always occurs at a corner (vertex) of that region.',
       },
+      {
+        q: 'What does the graph of y > 2x − 1 look like?',
+        a: 'A dashed line y = 2x − 1 with the region above it shaded. The boundary is dashed because the inequality is strict, and the origin (0, 0) passes the test (0 > −1), so the shaded side is the one containing the origin.',
+      },
+      {
+        q: 'How do I graph y ≤ 3?',
+        a: 'Draw the horizontal line y = 3 solid — the boundary is included — and shade everything below it. Every point with y-coordinate 3 or less satisfies the inequality.',
+      },
     ],
     related: [
       '/learn/what-is-a-function/',
@@ -383,7 +463,7 @@ export const LEARN_ARTICLES: LearnArticle[] = [
   },
   {
     slug: 'parametric-vs-cartesian',
-    reviewedOn: '2026-09-29',
+    reviewedOn: '2026-11-28',
     title: 'Parametric vs Cartesian Equations',
     description:
       'Cartesian equations y = f(x) vs parametric equations x(t), y(t): what each can express, when to use which, and how to convert between them.',
@@ -423,6 +503,14 @@ export const LEARN_ARTICLES: LearnArticle[] = [
           "Adjust the t-range and watch the tracing: with t from 0 to π you get half the figure, with 0 to 2π the whole thing. That control over how much of the curve is drawn, and in what order, is the parametric form's signature advantage — and the reason motion, from projectiles to planetary orbits, is modeled parametrically.",
         ],
       },
+      {
+        heading: 'Worked example: trace the circle and the parabola parametrically',
+        body: [
+          'Type the parametric pair x = cos(t), y = sin(t) with the t-range from 0 to 2*pi. As t sweeps from 0 to 2π, the point traces the unit circle once, starting at (1, 0) and returning there — a curve no single Cartesian equation y = f(x) can draw.',
+          'Check the tracing with the table: at t = 0 the point is (1, 0); at t = π/2 it is (0, 1); at t = π it is (−1, 0). Now shrink the t-range to 0 to pi and watch the circle become a semicircle — only the top half is drawn, because the parameter stopped halfway through its journey.',
+          'Then trace a curve you already know: x = t, y = t^2 with t from −3 to 3. The result is the parabola y = x², and the table confirms it — at t = 2 the point is (2, 4), at t = −2 it is (−2, 4). The same shape, two descriptions: Cartesian says what y is for each x, parametric says how the point travels.',
+        ],
+      },
     ],
     tryExpressions: ['sin(x)', 'x^2', 'cos(x)', 'sqrt(4 - x^2)'],
     keyTakeaways: [
@@ -444,6 +532,14 @@ export const LEARN_ARTICLES: LearnArticle[] = [
       {
         q: 'How do I convert parametric equations to Cartesian form?',
         a: 'Eliminate the parameter: solve one equation for t (or use an identity) and substitute into the other. For x = cos(t), y = sin(t), squaring and adding gives x² + y² = 1 via cos²t + sin²t = 1.',
+      },
+      {
+        q: 'How do I graph a circle parametrically?',
+        a: 'Enter x = cos(t), y = sin(t) as a parametric expression with the t-range from 0 to 2*pi. As t sweeps a full turn, the point traces the unit circle once.',
+      },
+      {
+        q: 'What happens if I change the t-range?',
+        a: 'Only part of the curve is drawn. With t from 0 to pi, the circle x = cos(t), y = sin(t) becomes a semicircle — the parameter controls how much of the curve is traced.',
       },
     ],
     related: [
@@ -467,7 +563,7 @@ export const LEARN_ARTICLES: LearnArticle[] = [
         heading: 'The direct answer',
         body: [
           'A piecewise function is a function whose rule changes depending on where you are on the x-axis — one formula for negative x, another for x greater than 2, and so on. Our calculator does not have a native piecewise entry and no comparison or indicator expressions, so the honest workflow is this: enter each piece as its own parametric expression. Choose the parametric kind, set x = t and y = the piece’s formula, then set the t-range (tMin and tMax) to that piece’s domain interval. Repeat for every piece, and the graph shows each formula only where its rule applies.',
-          'Take the classic example f(x) = x² for x < 0 and f(x) = 2x + 1 for x ≥ 0. You enter two parametric expressions: the first is x = t, y = t² with the t-range set from −5 to 0; the second is x = t, y = 2t + 1 with the t-range set from 0 to 5. Because t plays the role of x here, each piece is drawn exactly over its interval. Try the two expressions below to see this pair on one screen — the left branch is the parabola piece and the right branch is the line piece, and they meet at x = 0.',
+          'Take the classic example f(x) = x² for x < 0 and f(x) = 2x + 1 for x ≥ 0. You enter two parametric expressions: the first is x = t, y = t² with the t-range set from −5 to 0; the second is x = t, y = 2t + 1 with the t-range set from 0 to 5. Because t plays the role of x here, each piece is drawn exactly over its interval. Try the two expressions below to see this pair on one screen — the left branch is the parabola piece, ending at (0, 0), and the right branch is the line piece, starting at (0, 1). There is a jump of 1 at x = 0, so the two pieces do not meet.',
           'Two honest notes before you start. First, endpoints are drawn as plain continuous dots — the calculator does not mark open versus closed circles, so read boundary ownership from your definition, not the picture. Second, where two pieces share a boundary, give it to the piece that owns it and verify with the table of values.',
         ],
       },
@@ -475,7 +571,7 @@ export const LEARN_ARTICLES: LearnArticle[] = [
         heading: 'Step by step: your first piecewise graph',
         body: [
           'Start with a clean workspace and click Add expression, then choose the parametric kind. You get an x(t) field and a y(t) field. Type t into x(t) — this makes the horizontal coordinate track the parameter directly, so t behaves exactly like x. In y(t), type the first piece’s formula, for example t^2. Open the expression’s settings and find the t-range controls: set tMin = −5 and tMax = 0 for a piece defined when x < 0.',
-          'Add a second parametric expression for the next piece: x(t) = t, y(t) = 2*t + 1, with tMin = 0 and tMax = 5. Zoom out until both branches are visible. You should see the parabola on the left and the line on the right, meeting at the point (0, 1) — the value the line piece gives at the boundary. If you need a third piece, add another parametric expression the same way; there is no limit to how many pieces you can stack. If a branch does not appear, check that the t-range really covers its interval and that the expression kind is parametric, not cartesian.',
+          'Add a second parametric expression for the next piece: x(t) = t, y(t) = 2*t + 1, with tMin = 0 and tMax = 5. Zoom out until both branches are visible. You should see the parabola on the left, ending at (0, 0), and the line on the right, starting at (0, 1) — the value the line piece gives at the boundary. The two pieces do not meet: there is a jump of 1 at x = 0, because the definition switches rules there. If you need a third piece, add another parametric expression the same way; there is no limit to how many pieces you can stack. If a branch does not appear, check that the t-range really covers its interval and that the expression kind is parametric, not cartesian.',
         ],
       },
       {
@@ -514,8 +610,8 @@ export const LEARN_ARTICLES: LearnArticle[] = [
     images: [
       {
         src: '/images/learn/graph-piecewise-functions/graph-1.png',
-        alt: 'Two-piece parametric graph: the parabola y = t squared for negative t and the line y = 2 t plus 1 for non-negative t, meeting at x = 0.',
-        caption: 'Both try expressions plotted together as parametric pieces: y = t² for t from −5 to 0 and y = 2t + 1 for t from 0 to 5. Notice the curve changes from a parabola to a line exactly at x = 0.',
+        alt: 'Two-piece parametric graph: the parabola y = t squared for negative t and the line y = 2 t plus 1 for non-negative t, with a jump of 1 at x = 0 — the parabola ends at (0, 0) and the line starts at (0, 1).',
+        caption: 'Both try expressions plotted together as parametric pieces: y = t² for t from −5 to 0 and y = 2t + 1 for t from 0 to 5. Notice the jump at x = 0: the parabola piece ends at (0, 0) and the line piece starts at (0, 1).',
       },
       {
         src: '/images/learn/graph-piecewise-functions/graph-2.png',
@@ -545,7 +641,7 @@ export const LEARN_ARTICLES: LearnArticle[] = [
       '/math-functions/absolute-value/',
       '/learn/what-is-a-function/',
     ],
-    reviewedOn: '2026-10-07',
+    reviewedOn: '2026-11-28',
   },
   {
     slug: 'find-roots-and-zeros',
@@ -635,7 +731,7 @@ export const LEARN_ARTICLES: LearnArticle[] = [
       '/math-functions/quadratic/',
       '/learn/understanding-derivatives/',
     ],
-    reviewedOn: '2026-10-08',
+    reviewedOn: '2026-11-28',
   },
   {
     slug: 'graph-polar-equations',
@@ -725,7 +821,7 @@ export const LEARN_ARTICLES: LearnArticle[] = [
       '/math-functions/cosine/',
       '/learn/parametric-vs-cartesian/',
     ],
-    reviewedOn: '2026-10-09',
+    reviewedOn: '2026-11-28',
   },
   {
     slug: 'tangent-line-at-a-point',
@@ -815,7 +911,7 @@ export const LEARN_ARTICLES: LearnArticle[] = [
       '/scientific-calculator/',
       '/math-functions/quadratic/',
     ],
-    reviewedOn: '2026-10-10',
+    reviewedOn: '2026-11-28',
   },
 {
     slug: 'function-transformations',
@@ -905,14 +1001,14 @@ export const LEARN_ARTICLES: LearnArticle[] = [
       '/scientific-calculator/',
       '/learn/parametric-vs-cartesian/',
     ],
-    reviewedOn: '2026-10-11',
+    reviewedOn: '2026-11-28',
   },
   {
       slug: 'find-local-minimum-and-maximum',
       title: 'How to Find Local Minimum and Maximum Values on a Graphing Calculator',
       description:
         "Plot your function, open the analysis panel's extrema tool, and read off exact local min and max coordinates — a step-by-step guide for students.",
-      reviewedOn: '2026-10-12',
+      reviewedOn: '2026-11-28',
       tryExpressions: ['x^3 - 3*x', 'x^4 - 4*x^2'],
       sections: [
         {
@@ -1000,7 +1096,7 @@ export const LEARN_ARTICLES: LearnArticle[] = [
     title: 'How to Graph Inverse Functions on a Graphing Calculator',
     description:
       'Graph a function, its inverse, and the line y = x to see the reflection symmetry. Learn the swap-and-solve workflow and the horizontal line test.',
-    reviewedOn: '2026-10-13',
+    reviewedOn: '2026-11-28',
     tryExpressions: ['x^3', 'cbrt(x)', 'x'],
     sections: [
       {
@@ -1088,7 +1184,7 @@ export const LEARN_ARTICLES: LearnArticle[] = [
   title: 'How to Find the Intersection of Two Graphs on a Graphing Calculator',
   description:
     'Solve equations graphically: plot both sides of f(x) = g(x), use the intersection markers in the analysis panel, and read the solutions off the graph.',
-  reviewedOn: '2026-10-14',
+  reviewedOn: '2026-11-28',
   tryExpressions: ['x^2', '-x + 3', '8'],
   sections: [
     {
@@ -1175,7 +1271,7 @@ export const LEARN_ARTICLES: LearnArticle[] = [
     title: 'How to Find Increasing and Decreasing Intervals on a Graphing Calculator',
     description:
       'Find where a function rises and falls: use the derivative plot and local min/max markers to split the domain into increasing and decreasing intervals.',
-    reviewedOn: '2026-10-15',
+    reviewedOn: '2026-11-28',
     tryExpressions: ['x^3 - 3*x', '3*x^2 - 3'],
     sections: [
       {
@@ -1262,7 +1358,7 @@ export const LEARN_ARTICLES: LearnArticle[] = [
     title: 'End Behavior of Polynomial Graphs: How to Determine It on a Graphing Calculator',
     description:
       "Predict where a polynomial's ends go using the leading-coefficient test, then confirm with a zoomed-out view of the graph on a graphing calculator.",
-    reviewedOn: '2026-10-16',
+    reviewedOn: '2026-11-28',
     tryExpressions: ['x^3 - 2*x', '-x^4 + 3*x^2'],
     sections: [
       {
@@ -1289,7 +1385,7 @@ export const LEARN_ARTICLES: LearnArticle[] = [
       {
         heading: 'Confirming end behavior with the table of values',
         body: [
-          'The table of values gives a numeric confirmation that no picture can argue with. Open it for x^3 - 2*x and look at large |x|: at x = 100, y ≈ 999,800; at x = -100, y ≈ -999,800 — down on the left, up on the right. For -x^4 + 3*x^2: at x = 100 and x = -100, y ≈ -99,999,700 on both sides — down, down.',
+          'The table of values gives a numeric confirmation that no picture can argue with. Open it for x^3 - 2*x and look at large |x|: at x = 100, y ≈ 999,800; at x = -100, y ≈ -999,800 — down on the left, up on the right. For -x^4 + 3*x^2: at x = 100 and x = -100, y ≈ -99,970,000 on both sides — down, down.',
           'Check a second, larger pair of x-values too: if the y-values keep growing in the same direction, the ends are settled. The table is especially useful when the graph is too steep to read comfortably at high zoom-out.',
         ],
       },
@@ -1432,7 +1528,7 @@ export const LEARN_ARTICLES: LearnArticle[] = [
       '/examples/lissajous-curve/',
       '/math-functions/quadratic/',
     ],
-    reviewedOn: '2026-10-17',
+    reviewedOn: '2026-11-28',
   },
   {
     slug: 'holes-in-rational-functions',
@@ -1521,7 +1617,7 @@ export const LEARN_ARTICLES: LearnArticle[] = [
       '/learn/graph-3d-functions/',
       '/math-functions/reciprocal/',
     ],
-    reviewedOn: '2026-10-18',
+    reviewedOn: '2026-11-28',
   },
   {
     slug: 'even-and-odd-functions',
@@ -1560,7 +1656,7 @@ export const LEARN_ARTICLES: LearnArticle[] = [
       {
         heading: 'Try it: five functions to classify',
         body: [
-          'Run the overlay test on x^4 - 2*x^2 (even: only even powers), x^5 (odd: a single odd power), and x^2 + x (neither: mixed powers). Then try the trigonometric pair: sin(x) is odd, because sin(-x) = -sin(x), while cos(x) is even, because cos(-x) = cos(x). Overlay sin(x) with sin(-x) written as sin(-x)... written properly as sin(-x) needs no extra parentheses, but -sin(x) for the third curve.',
+          'Run the overlay test on x^4 - 2*x^2 (even: only even powers), x^5 (odd: a single odd power), and x^2 + x (neither: mixed powers). Then try the trigonometric pair: sin(x) is odd, because sin(-x) = -sin(x), while cos(x) is even, because cos(-x) = cos(x). Overlay sin(x) with sin(-x) as the second curve and -sin(x) as the third: the second and third coincide, confirming sin(x) is odd. Do the same for cos(x): the first two curves coincide, confirming it is even.',
           'After the verdict, connect it to the picture. For each even result, fold the graph mentally along the y-axis; for each odd result, check the (a, b) to (-a, -b) pairing on two points of your choice. The algebraic test gives the answer and the graph gives the understanding, and the calculator lets you do both side by side.',
         ],
       },
@@ -1610,7 +1706,7 @@ export const LEARN_ARTICLES: LearnArticle[] = [
       '/math-functions/sine/',
       '/math-functions/cosine/',
     ],
-    reviewedOn: '2026-10-19',
+    reviewedOn: '2026-11-28',
   },
   {
     slug: 'graph-ellipses-and-hyperbolas',
@@ -1699,7 +1795,7 @@ export const LEARN_ARTICLES: LearnArticle[] = [
       '/learn/function-transformations/',
       '/math-functions/square-root/',
     ],
-    reviewedOn: '2026-10-20',
+    reviewedOn: '2026-11-28',
   },
   {
     slug: 'how-to-use-the-table-of-values',
@@ -1788,7 +1884,7 @@ export const LEARN_ARTICLES: LearnArticle[] = [
       '/learn/graph-3d-functions/',
       '/learn/increasing-and-decreasing-intervals/',
     ],
-    reviewedOn: '2026-10-21',
+    reviewedOn: '2026-11-28',
   },
   {
     slug: 'getting-started-graphing-calculator',
@@ -1882,7 +1978,7 @@ export const LEARN_ARTICLES: LearnArticle[] = [
       '/learn/parametric-vs-cartesian/',
       '/graphing-calculator/',
     ],
-    reviewedOn: '2026-10-22',
+    reviewedOn: '2026-11-28',
   },
   {
     slug: 'solve-quadratic-equations',
@@ -1976,7 +2072,7 @@ export const LEARN_ARTICLES: LearnArticle[] = [
       '/math-functions/quadratic/',
       '/graphing-calculator/',
     ],
-    reviewedOn: '2026-10-23',
+    reviewedOn: '2026-11-28',
   },
 
   {
@@ -2071,7 +2167,7 @@ export const LEARN_ARTICLES: LearnArticle[] = [
       '/learn/increasing-and-decreasing-intervals/',
       '/math-functions/cubic/',
     ],
-    reviewedOn: '2026-10-24',
+    reviewedOn: '2026-11-28',
   },
   {
     slug: 'graph-step-functions',
@@ -2165,7 +2261,7 @@ export const LEARN_ARTICLES: LearnArticle[] = [
       '/math-functions/absolute-value/',
       '/graphing-calculator/',
     ],
-    reviewedOn: '2026-10-25',
+    reviewedOn: '2026-11-28',
   },
 {
     slug: 'evaluate-functions-at-a-point',
@@ -2259,14 +2355,14 @@ export const LEARN_ARTICLES: LearnArticle[] = [
       '/math-functions/cubic/',
       '/graphing-calculator/',
     ],
-    reviewedOn: '2026-10-26',
+    reviewedOn: '2026-11-28',
   },
 {
     slug: 'estimate-limits-with-table',
     title: 'How to Estimate Limits with a Graphing Calculator (Table Method)',
     description:
       'Estimate limits with the table-of-values method: sample x-values from both sides, work three classic examples, and learn what a table can and cannot prove.',
-    reviewedOn: '2026-10-27',
+    reviewedOn: '2026-11-28',
     sections: [
       {
         heading: 'The direct answer: build a table on both sides',
@@ -2357,7 +2453,7 @@ export const LEARN_ARTICLES: LearnArticle[] = [
     title: 'How to Find the Line of Best Fit on a Graphing Calculator',
     description:
       'No regression button here — plot your data as points, add y = m*x + b, and drag the sliders until the line fits. An honest hands-on workflow.',
-    reviewedOn: '2026-10-28',
+    reviewedOn: '2026-11-28',
     sections: [
       {
         heading: 'The direct answer — and an honest limitation',
@@ -2447,7 +2543,7 @@ export const LEARN_ARTICLES: LearnArticle[] = [
     title: 'Amplitude, Period and Phase Shift: Graphing Sine and Cosine Transformations',
     description:
       'Type A*sin(B*(x − C)) + D and drag four sliders to see exactly what amplitude, period, phase shift, and vertical shift do to sine and cosine waves.',
-    reviewedOn: '2026-10-29',
+    reviewedOn: '2026-11-28',
     sections: [
       {
         heading: 'The direct answer: one expression, four sliders',
@@ -2539,7 +2635,7 @@ export const LEARN_ARTICLES: LearnArticle[] = [
     title: 'How to Solve a System of Equations on a Graphing Calculator',
     description:
       'Convert standard form to slope-intercept, graph both lines, and let the intersection markers solve the system — parallel and coincident cases included.',
-    reviewedOn: '2026-10-30',
+    reviewedOn: '2026-11-28',
     sections: [
       {
         heading: 'The direct answer: graph both, read the intersection',
@@ -2630,7 +2726,7 @@ export const LEARN_ARTICLES: LearnArticle[] = [
     title: 'How to Graph Logarithmic Functions on a Graphing Calculator',
     description:
       'Type log(x) for the natural log, log10(x) for base 10, and log(x)/log(2) for any other base — with the vertical asymptote at x = 0 explained.',
-    reviewedOn: '2026-10-31',
+    reviewedOn: '2026-11-28',
     sections: [
       {
         heading: 'The direct answer: type log(x)',
@@ -2736,7 +2832,7 @@ export const LEARN_ARTICLES: LearnArticle[] = [
         body: [
           "A reciprocal blows up wherever its denominator is zero. For y = 1/cos(x), that is wherever cos(x) = 0, namely x = π/2 + kπ (…, −π/2, π/2, 3π/2, …). For y = 1/sin(x) and y = cos(x)/sin(x), it is wherever sin(x) = 0, namely x = kπ (…, −π, 0, π, …). Memorize these two zero-sets and you can predict every break in all three graphs before you even plot them.",
           "On the interval [0, 2π] this is concrete: secant breaks at π/2 and 3π/2, while cosecant and cotangent break at 0, π, and 2π. Set your window to span −2π to 2π and you will see two full periods of secant and cosecant laid out with their asymptotes evenly spaced — the single best view for learning these shapes.",
-          "Cotangent earns one extra feature: its zeros. Since cot(x) = cos(x)/sin(x), it equals zero wherever cos(x) = 0 — at x = π/2 + kπ, exactly where secant has its asymptotes. Plot tan(x) alongside cos(x)/sin(x) and watch them cross zero at the same points: the same relationship, viewed reciprocally.",
+          "Cotangent earns one extra feature: its zeros. Since cot(x) = cos(x)/sin(x), it equals zero wherever cos(x) = 0 — at x = π/2 + kπ, exactly where secant has its asymptotes. Plot tan(x) alongside cos(x)/sin(x) and watch how their zeros interleave: tan(x) crosses zero at x = kπ, exactly where cotangent blows up, while cotangent crosses zero at x = π/2 + kπ, exactly where tangent blows up — each function's zeros are the other's asymptotes.",
         ],
       },
       {
@@ -2807,7 +2903,7 @@ export const LEARN_ARTICLES: LearnArticle[] = [
       "/learn/how-to-use-the-table-of-values/",
       "/examples/trigonometric-interference/",
     ],
-    reviewedOn: "2026-11-01",
+    reviewedOn: "2026-11-28",
   },
   {
     slug: "window-and-zoom-settings",
@@ -2899,7 +2995,7 @@ export const LEARN_ARTICLES: LearnArticle[] = [
       "/learn/holes-in-rational-functions/",
       "/learn/reciprocal-trig-functions/",
     ],
-    reviewedOn: "2026-11-02",
+    reviewedOn: "2026-11-28",
   },
   {
     slug: "find-vertex-of-parabola",
@@ -2989,7 +3085,7 @@ export const LEARN_ARTICLES: LearnArticle[] = [
       "/learn/window-and-zoom-settings/",
       "/examples/projectile-motion/",
     ],
-    reviewedOn: "2026-11-03",
+    reviewedOn: "2026-11-28",
   },
   {
     slug: "graph-inverse-trig-functions",
@@ -3079,7 +3175,7 @@ export const LEARN_ARTICLES: LearnArticle[] = [
       "/learn/function-transformations/",
       "/learn/amplitude-period-phase-shift/",
     ],
-    reviewedOn: "2026-11-04",
+    reviewedOn: "2026-11-28",
   },
   {
     slug: "graph-vertical-line",
@@ -3169,6 +3265,6 @@ export const LEARN_ARTICLES: LearnArticle[] = [
       "/learn/find-vertex-of-parabola/",
       "/learn/graph-piecewise-functions/",
     ],
-    reviewedOn: "2026-11-05",
+    reviewedOn: "2026-11-28",
   }
 ];
